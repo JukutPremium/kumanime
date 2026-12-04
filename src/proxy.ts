@@ -56,9 +56,9 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Everything except Next internals, the API routes and the SEO files, which
+  // Everything except Next internals, the API routes, image files (logo, favicons, OG image) and the SEO files, which
   // are locale-independent and live outside `app/[locale]`.
   matcher: [
-    "/((?!_next/|api/|favicon\\.ico|sitemap\\.xml|robots\\.txt|manifest\\.webmanifest|opengraph-image).*)",
+    "/((?!_next/|api/|icons/|sitemap\\.xml|robots\\.txt|manifest\\.webmanifest|.*\\.(?:ico|png|jpe?g|webp|avif|gif|svg)$).*)",
   ],
 };
