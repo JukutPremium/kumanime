@@ -1,0 +1,400 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Kumanime design system, dark "ink" surfaces, soft rounded panels, one teal accent.
+ *
+ *   ink    page background        panel  cards, inputs, drawers
+ *   line   hairline borders       brand  the single accent colour (teal)
+ *
+ * Everything routes through the CSS variables below, so the light theme and
+ * every shadcn component pick up the same palette. To re-skin the site, change
+ * the values in `:root` and `.dark` and nothing else.
+ */
+
+:root {
+  --radius: 0.75rem;
+  /* Horizontal page gutter, shared by header, sections, rails and footer. */
+  --gut: clamp(1rem, 3.2vw, 3rem);
+
+  /* Light theme */
+  --background: #f6f7f9;
+  --foreground: #14181d;
+
+  --card: #ffffff;
+  --card-foreground: #14181d;
+
+  --popover: #ffffff;
+  --popover-foreground: #14181d;
+
+  --primary: #0f766e;
+  --primary-foreground: #ffffff;
+
+  --secondary: #eceff3;
+  --secondary-foreground: #14181d;
+
+  --muted: #eceff3;
+  --muted-foreground: #5a6470;
+
+  --accent: #e4e8ed;
+  --accent-foreground: #14181d;
+
+  --destructive: #d23b3b;
+  --destructive-foreground: #ffffff;
+
+  --border: #dde1e7;
+  --input: #dde1e7;
+  --ring: #0f766e;
+
+  --ongoing: #0f766e;
+  --completed: #6d5bd0;
+}
+
+.dark {
+  /* ink / panel / line / brand */
+  --background: #0e1013;
+  --foreground: #f4f4f5;
+
+  --card: #161a1f;
+  --card-foreground: #f4f4f5;
+
+  --popover: #161a1f;
+  --popover-foreground: #f4f4f5;
+
+  --primary: #47bbb4;
+  --primary-foreground: #04100f;
+
+  --secondary: #1d2228;
+  --secondary-foreground: #f4f4f5;
+
+  --muted: #1d2228;
+  --muted-foreground: #a1a1aa;
+
+  --accent: #232931;
+  --accent-foreground: #f4f4f5;
+
+  --destructive: #ef5b5b;
+  --destructive-foreground: #ffffff;
+
+  --border: #262b33;
+  --input: #262b33;
+  --ring: #47bbb4;
+
+  --ongoing: #47bbb4;
+  --completed: #a594f9;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ongoing: var(--ongoing);
+  --color-completed: var(--completed);
+
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --radius-xs: 0.375rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.5rem;
+  --radius-4xl: 2rem;
+  --radius-full: 999px;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+  }
+
+  a,
+  button,
+  input,
+  select,
+  summary,
+  textarea {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* iOS zooms into any input under 16px; keep forms readable without the jump. */
+  @media (max-width: 767px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
+
+  :focus-visible {
+    @apply outline-ring outline-2 outline-offset-2;
+  }
+
+  /* Metadata reads as data: monospace with aligned figures. */
+  .tabular {
+    @apply font-mono tabular-nums;
+  }
+
+  ::selection {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /*
+   * Lists of tiles (episodes, facts, chapters). Each cell is its own rounded
+   * panel separated by a gap, the same look as the poster cards.
+   */
+  .grid-hairline {
+    @apply grid gap-2;
+  }
+
+  .grid-hairline > * {
+    @apply bg-card rounded-xl border;
+  }
+
+  .flex-hairline {
+    @apply flex flex-wrap gap-2;
+  }
+
+  .flex-hairline > * {
+    @apply rounded-lg border;
+  }
+
+  /* Small muted label above a heading. */
+  .eyebrow {
+    @apply text-muted-foreground text-xs font-medium;
+  }
+
+  /* Pill badge. */
+  .chip {
+    @apply bg-card inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-medium;
+  }
+
+  /* Page gutter shared by header, sections and footer. */
+  .gutter {
+    padding-left: max(var(--gut), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--gut), env(safe-area-inset-right, 0px));
+  }
+
+  /* Section heading used by every shelf: title left, "see all" right. */
+  .shelf-title {
+    @apply font-display text-xl font-bold tracking-tight sm:text-2xl;
+  }
+}
+
+/* Rails scroll natively; the scrollbar itself would break the flat aesthetic. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+
+/*
+ * ── Motion ───────────────────────────────────────────────────────────────────
+ *
+ * One easing curve and three durations, used everywhere. The curve decelerates:
+ * motion starts quickly and settles gently, which reads as responsive rather
+ * than sluggish. Nothing bounces, nothing overshoots, nothing runs past 420ms.
+ *
+ * Every animation sits inside a `prefers-reduced-motion: no-preference` guard,
+ * so reduced-motion users get the final state immediately instead of a faster
+ * version of the same movement.
+ */
+@layer base {
+  :root {
+    --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --dur-fast: 150ms;
+    --dur-base: 260ms;
+    --dur-slow: 420ms;
+  }
+
+  /* Colour still responds under reduced motion; only movement is dropped. */
+  .press {
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @keyframes fade-in {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Slow drift on the hero's active backdrop, reads as intentional
+       cinematography, not a static photo, without drawing the eye away from
+       the foreground content. */
+    @keyframes ken-burns {
+      from {
+        transform: scale(1);
+      }
+      to {
+        transform: scale(1.08);
+      }
+    }
+
+    .animate-ken-burns {
+      animation: ken-burns 8s var(--ease-out) both;
+    }
+
+    /* Hero slide indicator fill, width is driven by an inline style set from
+       JS in step with the actual rotation timer, so it never drifts out of
+       sync with when the slide really changes. */
+    @keyframes fill-bar {
+      from {
+        width: 0%;
+      }
+      to {
+        width: 100%;
+      }
+    }
+
+    .animate-fill-bar {
+      animation-name: fill-bar;
+      animation-timing-function: linear;
+      animation-fill-mode: forwards;
+    }
+
+    @keyframes support-marquee {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+      to {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    .animate-support-marquee {
+      animation: support-marquee 120s linear infinite;
+      will-change: transform;
+    }
+
+    .animate-rise {
+      animation: rise var(--dur-slow) var(--ease-out) both;
+    }
+
+    .animate-fade {
+      animation: fade-in var(--dur-base) var(--ease-out) both;
+    }
+
+    /*
+     * Staggered entrance for grids and lists. Capped at 12 steps, past that a
+     * delay stops reading as a flourish and starts reading as lag.
+     */
+    .stagger > * {
+      animation: rise var(--dur-slow) var(--ease-out) both;
+    }
+    .stagger > *:nth-child(1) { animation-delay: 20ms; }
+    .stagger > *:nth-child(2) { animation-delay: 40ms; }
+    .stagger > *:nth-child(3) { animation-delay: 60ms; }
+    .stagger > *:nth-child(4) { animation-delay: 80ms; }
+    .stagger > *:nth-child(5) { animation-delay: 100ms; }
+    .stagger > *:nth-child(6) { animation-delay: 120ms; }
+    .stagger > *:nth-child(7) { animation-delay: 140ms; }
+    .stagger > *:nth-child(8) { animation-delay: 160ms; }
+    .stagger > *:nth-child(9) { animation-delay: 180ms; }
+    .stagger > *:nth-child(10) { animation-delay: 200ms; }
+    .stagger > *:nth-child(11) { animation-delay: 220ms; }
+    .stagger > *:nth-child(n + 12) { animation-delay: 240ms; }
+
+    /* Press feedback: small, immediate, so taps feel physical. */
+    .press {
+      transition:
+        transform var(--dur-fast) var(--ease-out),
+        background-color var(--dur-fast) var(--ease-out),
+        border-color var(--dur-fast) var(--ease-out),
+        color var(--dur-fast) var(--ease-out);
+    }
+    .press:active {
+      transform: scale(0.97);
+    }
+  }
+}
+
+/*
+ * Comic reader HUD (phones/tablets only). The reader sets
+ * `html[data-reader-hud="hidden"]` while the user scrolls down, so the site
+ * header slides out of the way, and removes it on scroll up.
+ */
+[data-site-header] {
+  transition: transform 250ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+@media (max-width: 1023.98px) {
+  html[data-reader-hud="hidden"] [data-site-header] {
+    transform: translateY(-100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-site-header] {
+    transition: none;
+  }
+}
